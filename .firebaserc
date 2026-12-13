@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "hackathon-511608"
+  },
+  "targets": {
+    "hackathon-511608": {
+      "hosting": {
+        "pomodoro-yuma": [
+          "pomodoro-yuma"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

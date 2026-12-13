@@ -1,0 +1,164 @@
+/* Todo:
+   -> define tailwind v4 design tokens, pixel/classic skin surfaces, and tactile 3D button rules
+   -> respect prefers-reduced-motion and GPU-only transitions
+*/
+
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", "JetBrains Mono", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* --- Base Reset --- */
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-crisp {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* --- end of Base Reset --- */
+
+/* --- Tactile 3D Push Button (2-layer architecture) --- */
+
+.tactile-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactile-btn-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateY(3px);
+  transition: transform 140ms var(--ease-snappy);
+}
+
+.tactile-btn-face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: translateY(0);
+  transition:
+    transform 140ms var(--ease-snappy),
+    filter 140ms var(--ease-snappy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-btn:hover .tactile-btn-face {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+}
+
+.tactile-btn:active .tactile-btn-face,
+.tactile-btn[data-pressed="true"] .tactile-btn-face {
+  transform: translateY(2.5px);
+}
+
+.tactile-btn:focus-visible {
+  outline: 2px solid var(--accent-color, #38bdf8);
+  outline-offset: 3px;
+}
+
+/* --- end of Tactile 3D Push Button --- */
+
+/* --- Adaptive Skin Surfaces --- */
+
+.hud-surface-classic-light {
+  background: rgba(240, 248, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 20px 50px rgba(10, 24, 48, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #162033;
+}
+
+.hud-surface-classic-sunset {
+  background: rgba(255, 244, 236, 0.72);
+  border: 1px solid rgba(255, 224, 198, 0.65);
+  box-shadow:
+    0 20px 50px rgba(48, 18, 10, 0.24),
+    inset 0 1px 1px rgba(255, 245, 235, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #241815;
+}
+
+.hud-surface-classic-dark {
+  background: rgba(14, 20, 36, 0.72);
+  border: 1px solid rgba(148, 179, 255, 0.22);
+  box-shadow:
+    0 24px 60px rgba(2, 6, 20, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #eef4ff;
+}
+
+.hud-surface-pixel-light {
+  background: rgba(244, 249, 255, 0.92);
+  border: 3px solid #1b2436;
+  box-shadow: 4px 4px 0 #1b2436;
+  color: #141c2c;
+}
+
+.hud-surface-pixel-sunset {
+  background: rgba(255, 245, 235, 0.92);
+  border: 3px solid #2b1914;
+  box-shadow: 4px 4px 0 #2b1914;
+  color: #231410;
+}
+
+.hud-surface-pixel-dark {
+  background: rgba(16, 21, 37, 0.92);
+  border: 3px solid var(--accent-color, #7dd3fc);
+  box-shadow: 4px 4px 0 #070b14;
+  color: #eef6ff;
+}
+
+/* --- end of Adaptive Skin Surfaces --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-btn-edge,
+  .tactile-btn-face {
+    transition: none;
+  }
+}

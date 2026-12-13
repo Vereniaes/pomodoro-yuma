@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# TypeScript incremental cache
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Firebase local cache & debug logs
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
