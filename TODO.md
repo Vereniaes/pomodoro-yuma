@@ -43,4 +43,5 @@
 - [x] Move `storage/` media into `public/media/` to remove Unix symlink dependency across OS/CI environments
 - [x] Add `.gitignore` (excluding `node_modules/`, `dist/`, `.firebase/`, logs, and `.env*`) and `README.md`
 - [x] Configure Firebase Hosting multi-site target (`firebase.json`, `.firebaserc`, `npm run deploy:hosting`) with long-term media caching and SPA rewrites
-- [ ] Manual execution by user: `git init` / `git commit` / `git push` to `https://github.com/Vereniaes/pomodoro-yuma.git` and `npx firebase-tools` deploy to `Hackathon`
+- [x] Add SEO/Open Graph meta tags (`og:image` `1200x630` banner), multi-size Yuma pixel favicons, `robots.txt`, and PWA `manifest.webmanifest` with configurable `VITE_SITE_URL`
+- [ ] Manual execution by user: `git commit` / `git push` to `Vereniaes/pomodoro-yuma` and `npx firebase-tools` deploy to `hackathon-511608`
